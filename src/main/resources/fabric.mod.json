@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "nvisuals",
+  "version": "${version}",
+  "name": "NVisuals",
+  "description": "Custom Visuals, Animations & Modern HUD for Minecraft 1.21.x",
+  "authors": [
+    "NVisuals Team"
+  ],
+  "contact": {
+    "homepage_b64": "aHR0cHM6Ly9udmlzdWFscy54eXo=",
+    "sources_b64": "aHR0cHM6Ly9naXRodWIuY29tL252aXN1YWxzL252aXN1YWxzLWZhYnJpYw=="
+  },
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.nvisuals.client.NVisualsClient"
+    ]
+  },
+  "mixins": [
+    "nvisuals.client.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~${mc}",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
