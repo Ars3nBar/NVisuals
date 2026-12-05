@@ -2,7 +2,7 @@ plugins {
     id("fabric-loom") version "1.9-SNAPSHOT"
 }
 
-version = "1.0.0+${stonecutter.current.version}"
+version = "1.0.0-universal-1.21.x"
 group = "dev.nvisuals"
 
 loom {
@@ -15,22 +15,17 @@ loom {
     }
 }
 
-repositories {
-    mavenCentral()
-}
-
 dependencies {
-    minecraft("com.mojang:minecraft:${property("minecraft_version")}")
-    mappings("net.fabricmc:yarn:${property("yarn_mappings")}:v2")
-    modImplementation("net.fabricmc:fabric-loader:${property("loader_version")}")
-    modImplementation("net.fabricmc.fabric-api:fabric-api:${property("fabric_version")}")
+    minecraft("com.mojang:minecraft:1.21.4")
+    mappings("net.fabricmc:yarn:1.21.4+build.8:v2")
+    modImplementation("net.fabricmc:fabric-loader:0.16.10")
+    modImplementation("net.fabricmc.fabric-api:fabric-api:0.114.0+1.21.4")
 }
 
 tasks.processResources {
     inputs.property("version", project.version)
-    inputs.property("mc", stonecutter.current.version)
     filesMatching("fabric.mod.json") {
-        expand("version" to project.version, "mc" to stonecutter.current.version)
+        expand("version" to project.version)
     }
 }
 
