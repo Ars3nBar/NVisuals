@@ -2,12 +2,7 @@ package dev.nvisuals.client;
 
 import dev.nvisuals.client.config.ConfigManager;
 import dev.nvisuals.client.module.ModuleManager;
-import dev.nvisuals.client.module.VisualModule;
-import dev.nvisuals.client.module.impl.JumpCirclesModule;
-import dev.nvisuals.client.module.impl.TargetHudModule;
-import dev.nvisuals.client.module.impl.TargetRingModule;
-import dev.nvisuals.client.module.impl.TrailsModule;
-import dev.nvisuals.client.module.impl.WorldParticlesModule;
+import dev.nvisuals.client.module.impl.*;
 import dev.nvisuals.client.ui.ClickGuiScreen;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -25,7 +20,6 @@ import java.util.Base64;
 
 public class NVisualsClient implements ClientModInitializer {
     public static final String MOD_ID = "nvisuals";
-    // Закодированный URL репозитория/API в Base64
     public static final String REPO_URL_B64 = "aHR0cHM6Ly9naXRodWIuY29tL252aXN1YWxzL252aXN1YWxzLWZhYnJpYw==";
     public static KeyBinding openGuiKey;
 
@@ -45,19 +39,11 @@ public class NVisualsClient implements ClientModInitializer {
                 "category.nvisuals"
         ));
 
-        // Обработка нажатий клавиш и тиков
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player == null) return;
 
             while (openGuiKey.wasPressed()) {
                 client.setScreen(new ClickGuiScreen());
-            }
-
-            // Проверка биндов модулей
-            for (VisualModule mod : ModuleManager.getModules()) {
-                if (mod.getKeyBind() != GLFW.GLFW_KEY_UNKNOWN && InputUtil.isKeyPressed(client.getWindow().getHandle(), mod.getKeyBind())) {
-                    // Обработка одиночного нажатия по желанию
-                }
             }
 
             TrailsModule trails = ModuleManager.get(TrailsModule.class);
@@ -67,7 +53,6 @@ public class NVisualsClient implements ClientModInitializer {
             if (wp != null) wp.onTick(client.player);
         });
 
-        // Отслеживание ударов по сущностям для TargetHUD и TargetRing
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
             if (world.isClient && entity instanceof LivingEntity target) {
                 TargetHudModule thud = ModuleManager.get(TargetHudModule.class);
@@ -79,7 +64,6 @@ public class NVisualsClient implements ClientModInitializer {
             return ActionResult.PASS;
         });
 
-        // Рендер 3D-визуалов в мире
         WorldRenderEvents.AFTER_ENTITIES.register(context -> {
             JumpCirclesModule circles = ModuleManager.get(JumpCirclesModule.class);
             if (circles != null) circles.render(context.matrixStack(), context.consumers(), context.camera().getPos());
