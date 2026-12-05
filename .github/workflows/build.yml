@@ -1,4 +1,4 @@
-name: Build NVisuals
+name: Build Universal NVisuals
 on: [push]
 
 jobs:
@@ -14,10 +14,10 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
-      - name: Build all versions
+      - name: Build Universal JAR
         run: gradle build
-      - name: Upload JARs
+      - name: Upload Universal JAR
         uses: actions/upload-artifact@v4
         with:
-          name: NVisuals-JARs
-          path: versions/*/build/libs/*-*.jar
+          name: NVisuals-Universal-1.21.x
+          path: build/libs/*-universal-*.jar
