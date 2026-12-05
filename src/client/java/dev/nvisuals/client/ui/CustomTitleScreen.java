@@ -3,6 +3,7 @@ package dev.nvisuals.client.ui;
 import dev.nvisuals.client.NVisualsClient;
 import dev.nvisuals.client.module.impl.ThemeModule;
 import dev.nvisuals.client.render.AnimationUtil;
+import dev.nvisuals.client.render.VersionCompat;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.screen.multiplayer.ConnectScreen;
@@ -20,9 +21,7 @@ import java.util.List;
 import java.util.Random;
 
 public class CustomTitleScreen extends Screen {
-    // Положи свой фон в src/client/resources/assets/nvisuals/textures/gui/background.png
     private static final Identifier BG_TEXTURE = Identifier.of("nvisuals", "textures/gui/background.png");
-    // Адрес сервера в Base64 ("mc.mirtime.ru")
     private static final String FEATURED_IP_B64 = "bWMubWlydGltZS5ydQ==";
 
     private final List<MenuParticle> particles = new ArrayList<>();
@@ -84,17 +83,7 @@ public class CustomTitleScreen extends Screen {
 
             context.getMatrices().push();
             context.getMatrices().translate(parallaxX - 15, parallaxY - 15, 0);
-            /*? if >=1.21.4 {*/
-            context.drawTexture(
-                    net.minecraft.client.render.RenderLayer::getGuiTextured,
-                    BG_TEXTURE,
-                    0, 0, 0, 0,
-                    this.width + 30, this.height + 30,
-                    this.width + 30, this.height + 30
-            );
-            /*?} else {*/
-            /*context.drawTexture(BG_TEXTURE, 0, 0, 0, 0, this.width + 30, this.height + 30, this.width + 30, this.height + 30);
-            *//*?}*/
+            VersionCompat.drawFullTexture(context, BG_TEXTURE, 0, 0, this.width + 30, this.height + 30);
             context.getMatrices().pop();
             context.fillGradient(0, 0, this.width, this.height, new Color(5, 10, 18, 110).getRGB(), new Color(5, 12, 22, 210).getRGB());
         } else {
